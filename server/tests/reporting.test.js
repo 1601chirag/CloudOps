@@ -11,6 +11,16 @@ beforeEach(async () => {
   api = await signIn();
 });
 
+const HOUR_MS = 60 * 60 * 1000;
+
+async function createResolvedIncident(account, service, title, hours) {
+  const incident = await account.createIncident(service, { title });
+  await account.patch(`/incidents/${incident.id}`, { status: 'Resolved' });
+  const createdAt = new Date('2026-01-05T00:00:00Z');
+  const resolvedAt = new Date(createdAt.getTime() + hours * HOUR_MS);
+  await Incident.collection.updateOne({ title }, { $set: { createdAt, resolvedAt } });
+}
+
 describe('dashboard', () => {
   it('returns zeros and a full calendar for an empty database', async () => {
     const { data } = (await api.get('/dashboard?days=7')).body;
@@ -55,6 +65,35 @@ describe('dashboard', () => {
     };
     expect(await dayOf('UTC')).toBe(createdAt.toISOString().slice(0, 10));
     expect(await dayOf('Asia/Kolkata')).toBe(today);
+  });
+
+  it('averages the resolution time of resolved incidents only', async () => {
+    const service = await api.createService();
+    await createResolvedIncident(api, service, 'One hour', 1);
+    await createResolvedIncident(api, service, 'Two hours', 2);
+    await createResolvedIncident(api, service, 'Six hours', 6);
+    await api.createIncident(service, { title: 'Still open' });
+
+    const { data } = (await api.get('/dashboard?days=7')).body;
+    expect(data.incidents).toMatchObject({ active: 1, resolved: 3 });
+    expect(data.incidents.averageResolutionMs).toBe(3 * HOUR_MS);
+  });
+
+  it('has no average resolution time when nothing is resolved', async () => {
+    const service = await api.createService();
+    await api.createIncident(service);
+
+    const { data } = (await api.get('/dashboard?days=7')).body;
+    expect(data.incidents.averageResolutionMs).toBeNull();
+  });
+
+  it('leaves the incidents of another account out of the average resolution time', async () => {
+    const ravi = await signIn('Ravi');
+    await createResolvedIncident(api, await api.createService(), 'Resolved by Asha', 2);
+    await createResolvedIncident(ravi, await ravi.createService(), 'Resolved by Ravi', 10);
+
+    const { data } = (await api.get('/dashboard?days=7')).body;
+    expect(data.incidents.averageResolutionMs).toBe(2 * HOUR_MS);
   });
 
   it('rejects an unknown timezone and an oversized range', async () => {
