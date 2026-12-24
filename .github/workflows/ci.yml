@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run setup
+      - run: npm test
+      - run: npm run build
+      - name: Start the demo and sign in
+        shell: bash
+        run: |
+          npm run demo &
+          curl --silent --show-error --fail --retry 90 --retry-delay 2 --retry-all-errors http://localhost:5173 > /dev/null
+          curl --silent --show-error --fail http://localhost:5173/api/auth/login \
+            --header 'Content-Type: application/json' \
+            --data '{"email":"demo@cloudops.example","password":"cloudops-demo"}' > /dev/null

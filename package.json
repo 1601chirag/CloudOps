@@ -1,0 +1,17 @@
+{
+  "name": "cloudops",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "setup": "npm install --prefix server && npm install --prefix client && node scripts/setup.js",
+    "demo": "node scripts/start.js --demo",
+    "start": "node scripts/start.js",
+    "seed": "npm run seed --prefix server",
+    "test": "npm test --prefix server",
+    "build": "npm run build --prefix client"
+  }
+}
