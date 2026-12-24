@@ -122,9 +122,9 @@ Records in MongoDB, including the incident that the monitor opened:
 
 ![Document counts and one incident stored in MongoDB](docs/screenshots/database.jpg)
 
-The privacy and monitoring tests, with the total for all tests:
+The privacy, monitoring and resolution time tests, with the total for all tests:
 
-![Test results, 92 passed](docs/screenshots/tests.jpg)
+![Test results, 95 passed](docs/screenshots/tests.jpg)
 
 ## Technologies
 
@@ -259,7 +259,7 @@ Import the [Postman collection](docs/CloudOps.postman_collection.json) to try th
 npm test
 ```
 
-92 automated tests call the real Express API against a temporary MongoDB. They
+95 automated tests call the real Express API against a temporary MongoDB. They
 cover authentication, privacy between accounts, services, monitoring, incidents,
 deployments, dashboard figures, validation, invalid IDs, simultaneous requests
 and database outages.
@@ -291,17 +291,38 @@ phone width. Bugs found and fixed along the way:
 
 ### Code0
 
-**TO COMPLETE BEFORE SUBMISSION: 3 to 5 real Code0 activities.**
-
 | Task | How Code0 helped | What I verified | Outcome |
 | --- | --- | --- | --- |
 | Understanding the monitoring flow | Listed the files and functions that run from a failed health check to the new service status | Compared the steps with `monitoringService.js`, then monitored an address that was not running. One failure changed nothing; the second opened a Critical incident and set the service to Down | The explanation was correct. No code was changed |
+| Average resolution time in the dashboard API | Wrote the MongoDB query in `dashboardService.js`. Asked again in a new chat, it reviewed the change, ran the existing tests and pointed out that none of them covered the new value | The demo account returned 51,840,000 ms (14h 24m), the average expected from its 11 resolved incidents. A new account returned `null`. All 92 existing tests passed | `GET /api/dashboard` returns `incidents.averageResolutionMs` for the signed-in account |
+| Tests for the average resolution time | Its Test Writer agent drafted three tests: the correct average, nothing resolved, and incidents of another account | Removed the `owner` filter on purpose. The test for another account failed, with 6 hours instead of 2. After restoring the filter, all tests passed | 95 tests, up from 92. Code0 also pointed out that no test would notice if the `Resolved` filter were removed. Results are not affected, because only resolved incidents have a resolution date |
+| Average resolution time on the dashboard | Added the duration formatter and an optional summary area in the chart panel, checked the formatter with sample values and said that it had not looked at the page in a browser | The demo account shows 14h 24m, the same as the API value. A new account shows "None yet", then "Under 1 minute" after an incident was reported and resolved straight away. The production build succeeds | The Incident trend panel shows the average time to resolve |
 
 **Activity 1: understanding the monitoring flow**
 
 ![The question asked in Code0 and the start of its answer](docs/screenshots/code0-1-prompt.png)
 
 ![Code0 listing the functions from a failed check to the new service status](docs/screenshots/code0-1-answer.png)
+
+**Activity 2: average resolution time in the API**
+
+![Code0 reviewing the change it had made in an earlier chat](docs/screenshots/code0-2-review.png)
+
+<img src="docs/screenshots/code0-2-response.png" alt="The API response with the new averageResolutionMs value" width="600">
+
+**Activity 3: tests for the average**
+
+![Code0 summarising the three tests and the gap it noticed](docs/screenshots/code0-3-tests.png)
+
+<img src="docs/screenshots/code0-3-failure.png" alt="The test failing after the owner filter was removed on purpose" width="700">
+
+**Activity 4: the average on the dashboard**
+
+![Code0 adding the duration formatter and the summary area](docs/screenshots/code0-4-change.png)
+
+The result is in the dashboard screenshot at the top of this page.
+
+Code0 used Claude Code as its chat provider.
 
 ### Other tools
 

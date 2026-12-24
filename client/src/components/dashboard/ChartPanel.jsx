@@ -27,7 +27,7 @@ export function ChartTooltip({ active, payload, label, series }) {
   );
 }
 
-export function ChartPanel({ title, series, days, emptyMessage, children }) {
+export function ChartPanel({ title, series, days, emptyMessage, summary, children }) {
   const [showTable, setShowTable] = useState(false);
   const isEmpty = days.every((day) => series.every(({ key }) => day[key] === 0));
   const columns = [
@@ -75,6 +75,7 @@ export function ChartPanel({ title, series, days, emptyMessage, children }) {
         )
       }
     >
+      {summary}
       {renderBody()}
     </Panel>
   );
