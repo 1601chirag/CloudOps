@@ -295,7 +295,13 @@ phone width. Bugs found and fixed along the way:
 
 | Task | How Code0 helped | What I verified | Outcome |
 | --- | --- | --- | --- |
-| | | | |
+| Understanding the monitoring flow | Listed the files and functions that run from a failed health check to the new service status | Compared the steps with `monitoringService.js`, then monitored an address that was not running. One failure changed nothing; the second opened a Critical incident and set the service to Down | The explanation was correct. No code was changed |
+
+**Activity 1: understanding the monitoring flow**
+
+![The question asked in Code0 and the start of its answer](docs/screenshots/code0-1-prompt.png)
+
+![Code0 listing the functions from a failed check to the new service status](docs/screenshots/code0-1-answer.png)
 
 ### Other tools
 
