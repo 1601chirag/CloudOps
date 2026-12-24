@@ -24,6 +24,9 @@ npm run setup
 npm run demo
 ```
 
+Without Git, select **Code > Download ZIP** at the top of this page, unzip it, open a
+terminal in the unzipped folder and run the last two commands.
+
 Open **http://localhost:5173** and sign in:
 
 | Email | Password |
@@ -164,6 +167,7 @@ To use MongoDB Atlas or another address, change `MONGODB_URI` in `server/.env`.
 
 | Problem | Solution |
 | --- | --- |
+| `CloudOps needs Node.js 22.12 or newer` | Install the current version from [nodejs.org](https://nodejs.org), then open a new terminal |
 | `Port 5001 is already in use` (or 5173) | Close the program using that port, then try again |
 | PowerShell says running scripts is disabled | Use Command Prompt, or type `npm.cmd` instead of `npm` |
 | The temporary MongoDB does not start on Windows | Install the [Visual C++ Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) |

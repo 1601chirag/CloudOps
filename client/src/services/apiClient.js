@@ -9,7 +9,7 @@ export function onSessionEnd(handler) {
   handleSessionEnd = handler;
 }
 
-export class RequestError extends Error {
+class RequestError extends Error {
   constructor(message, { status, code, fieldErrors = {} } = {}) {
     super(message);
     this.name = 'RequestError';

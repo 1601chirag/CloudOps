@@ -51,7 +51,7 @@ describe('dashboard', () => {
     expect(data.recentActivity).toHaveLength(8);
   });
 
-  it('puts an event on the day it happened in the viewer’s timezone', async () => {
+  it('puts an event on the day it happened in the timezone of the viewer', async () => {
     const service = await api.createService();
     const incident = await api.createIncident(service);
     const today = new Date().toISOString().slice(0, 10);

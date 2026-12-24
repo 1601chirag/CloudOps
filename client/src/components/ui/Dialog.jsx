@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { useToast } from '../../context/ToastContext.jsx';
 import { Button, IconButton } from './Button.jsx';
 
-export function Dialog({ title, onClose, children }) {
+function Dialog({ title, onClose, children }) {
   const ref = useRef(null);
   const titleId = useId();
 

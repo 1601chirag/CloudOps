@@ -16,7 +16,7 @@ export function isHealthier(status, otherStatus) {
   return SERVICE_STATUSES.indexOf(status) < SERVICE_STATUSES.indexOf(otherStatus);
 }
 
-export function worstStatus(statuses) {
+function worstStatus(statuses) {
   return statuses.reduce(
     (worst, status) => (isHealthier(worst, status) ? status : worst),
     'Operational',

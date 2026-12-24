@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ActivityList } from '../components/activity/ActivityList.jsx';
 import { ActiveIncidents } from '../components/dashboard/ActiveIncidents.jsx';
 import { DeploymentChart } from '../components/dashboard/DeploymentChart.jsx';
@@ -22,8 +22,8 @@ const ACTIVE_INCIDENTS = { status: 'Active', limit: 5 };
 
 export function DashboardPage() {
   const [days, setDays] = useState(14);
-  const dashboard = useApi(getDashboard, { days }, { refreshMs: REFRESH_MS });
   const { user } = useAuth();
+  const dashboard = useApi(getDashboard, { days }, { refreshMs: REFRESH_MS });
   const activeIncidents = useApi(listIncidents, ACTIVE_INCIDENTS, { refreshMs: REFRESH_MS });
 
   const error = dashboard.error ?? activeIncidents.error;
@@ -47,7 +47,7 @@ export function DashboardPage() {
         actions={
           <>
             <LiveIndicator updatedAt={dashboard.updatedAt} stale={dashboard.stale} />
-            <label className="sm:ml-3 flex items-center gap-2 text-sm text-muted">
+            <label className="flex items-center gap-2 text-sm text-muted sm:ml-3">
               Charts show
               <select
                 value={days}
